@@ -1,8 +1,11 @@
 package com.example.ecommerce.products.mappers;
 
 import com.example.ecommerce.categories.mappers.CategoryMappers;
-import com.example.ecommerce.products.DTOs.*;
-import com.example.ecommerce.products.DTOs.ProductAdminDetailsDTO;
+import com.example.ecommerce.products.DTOs.request.UpdateProductDTO;
+import com.example.ecommerce.products.DTOs.response.ProductAdminDetailsDTO;
+import com.example.ecommerce.products.DTOs.request.CreateProductDTO;
+import com.example.ecommerce.products.DTOs.response.ProductDetailsDTO;
+import com.example.ecommerce.products.DTOs.response.ProductListDTO;
 import com.example.ecommerce.products.model.Product;
 import org.mapstruct.BeanMapping;
 import org.mapstruct.Mapper;

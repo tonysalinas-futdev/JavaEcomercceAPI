@@ -35,11 +35,10 @@ import org.springframework.test.context.jdbc.Sql.ExecutionPhase;
 @SpringBootTest(webEnvironment = WebEnvironment.NONE)
 @Import(TestContainerConfig.class)
 
-@DirtiesContext(classMode = ClassMode.BEFORE_EACH_TEST_METHOD)
 @Sql(
     scripts = {"/clean.sql", "/data.sql"},
     executionPhase = ExecutionPhase.BEFORE_TEST_METHOD)
-public class TestPaymentSevice {
+public class TestPaymentService {
   @Autowired private PaymentService service;
   @Autowired private OrderService orderService;
   @Autowired private GlobalConftest globalConftest;

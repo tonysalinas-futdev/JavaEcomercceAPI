@@ -12,6 +12,8 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.*;
 
+import java.math.BigDecimal;
+
 @Entity
 @Table(name = "Order_details")
 @Getter
@@ -32,6 +34,9 @@ public class OrderDetails {
 
   @Column(name = "quantity")
   private Integer quantity;
+
+  @Column(name = "price")
+  private BigDecimal price;
 
   @ManyToOne()
   @JoinColumn(name = "order_id")

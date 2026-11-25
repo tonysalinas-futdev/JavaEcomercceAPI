@@ -1,7 +1,9 @@
-package com.example.ecommerce.products.DTOs;
+package com.example.ecommerce.products.DTOs.response;
 
 import com.example.ecommerce.categories.categoryDTOs.CategoryListDTO;
 import lombok.Builder;
+
+import java.math.BigDecimal;
 
 @Builder
 public record ProductDetailsDTO(
@@ -9,7 +11,6 @@ public record ProductDetailsDTO(
     String name,
     String description,
     String pic,
-    Double price,
+    BigDecimal price,
     Boolean isAvailable,
-    Integer stock,
     CategoryListDTO category) {}

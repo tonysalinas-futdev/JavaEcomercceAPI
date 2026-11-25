@@ -4,11 +4,11 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.example.ecommerce.categories.model.Category;
 import com.example.ecommerce.config.containers.TestContainerConfig;
-import com.example.ecommerce.products.DTOs.CreateProductDTO;
-import com.example.ecommerce.products.DTOs.ProductDetailsDTO;
-import com.example.ecommerce.products.DTOs.ProductListDTO;
-import com.example.ecommerce.products.DTOs.SearchProductDTO;
-import com.example.ecommerce.products.DTOs.UpdateProductDTO;
+import com.example.ecommerce.products.DTOs.request.CreateProductDTO;
+import com.example.ecommerce.products.DTOs.response.ProductDetailsDTO;
+import com.example.ecommerce.products.DTOs.response.ProductListDTO;
+import com.example.ecommerce.products.DTOs.response.SearchProductDTO;
+import com.example.ecommerce.products.DTOs.request.UpdateProductDTO;
 import com.example.ecommerce.products.model.Product;
 import com.example.ecommerce.products.services.ProductService;
 import com.example.ecommerce.products.utils.ProductSortCriteria;
@@ -23,13 +23,13 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.data.domain.Page;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.context.jdbc.Sql.ExecutionPhase;
 
+import java.math.BigDecimal;
+
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.NONE)
 @Import(TestContainerConfig.class)
-@DirtiesContext()
 @Sql(
     scripts = {"/clean.sql"},
     executionPhase = ExecutionPhase.BEFORE_TEST_CLASS)
@@ -39,7 +39,7 @@ public class TestProductService {
 
 
   public CreateProductDTO buildCreateProductDtoHelper(
-      String name, String description, String pic, Double price, Integer stock, Long categoryId) {
+          String name, String description, String pic, BigDecimal price, Integer stock, Long categoryId) {
     return CreateProductDTO.builder()
         .name(name)
         .description(description)
@@ -57,7 +57,7 @@ public class TestProductService {
     "Silla,,,400.0,"
   })
   void shouldCreateProductUsingCreateProductDTOInEveryCase(
-      String name, String description, String pic, Double price, Integer stock) {
+      String name, String description, String pic, BigDecimal price, Integer stock) {
 
     Category category = conftest.createCategory();
     CreateProductDTO dto =
@@ -76,7 +76,7 @@ public class TestProductService {
     "Botas de agua, Muy buenas botas, eqweq, 70.0, 57"
   })
   void shouldFailWhenCreatingEachProduct(
-      String name, String description, String pic, Double price, Integer stock) {
+      String name, String description, String pic, BigDecimal price, Integer stock) {
 
     conftest.createProductWithNameEqualHelado();
     Category category = conftest.createCategory();
@@ -107,7 +107,7 @@ public class TestProductService {
   })
   @DirtiesContext
   void shouldUpdateProductWithData(
-      String name, String description, String pic, Double price, Integer stock) {
+      String name, String description, String pic, BigDecimal price, Integer stock) {
     Product product = conftest.createProductWithNameEqualHelado();
 
     UpdateProductDTO updateData =
@@ -143,7 +143,7 @@ public class TestProductService {
   void shouldSearchProductsUsingConditions() {
     var pc = new PaginationCriteria<ProductSortCriteria>(0, 10, ProductSortCriteria.ID, true);
     SearchProductDTO data =
-        SearchProductDTO.builder().maxPrice(130.0).minPrice(40.0).paginationCriteria(pc).build();
+        SearchProductDTO.builder().maxPrice(BigDecimal.valueOf(130.0)).minPrice(BigDecimal.valueOf(40.0)).paginationCriteria(pc).build();
     SearchProductDTO data2 =
         SearchProductDTO.builder().name("Laptop").paginationCriteria(pc).build();
 

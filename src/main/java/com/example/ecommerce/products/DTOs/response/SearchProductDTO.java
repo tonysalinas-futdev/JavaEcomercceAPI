@@ -1,4 +1,4 @@
-package com.example.ecommerce.products.DTOs;
+package com.example.ecommerce.products.DTOs.response;
 
 import com.example.ecommerce.products.utils.ProductSortCriteria;
 import com.example.ecommerce.shared.utils.PaginationCriteria;
@@ -9,6 +9,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @Getter
 @Setter
 @AllArgsConstructor
@@ -17,16 +19,16 @@ import lombok.Setter;
 public class SearchProductDTO {
   private String name;
 
-  private Double minPrice;
+  private BigDecimal minPrice;
 
-  private Double maxPrice;
+  private BigDecimal maxPrice;
 
   @AssertTrue(message = "The max price must be bigger than the min price")
   public Boolean validatePrices() {
     if (minPrice == null || maxPrice == null) {
       return true;
     }
-    return minPrice <= maxPrice;
+    return minPrice.compareTo(maxPrice) == -1;
   }
 
   private Long categoryId;

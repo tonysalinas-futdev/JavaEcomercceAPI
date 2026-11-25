@@ -2,11 +2,11 @@ package com.example.ecommerce.products.services;
 
 import com.example.ecommerce.categories.model.Category;
 import com.example.ecommerce.categories.service.CategoryService;
-import com.example.ecommerce.products.DTOs.CreateProductDTO;
-import com.example.ecommerce.products.DTOs.ProductDetailsDTO;
-import com.example.ecommerce.products.DTOs.ProductListDTO;
-import com.example.ecommerce.products.DTOs.SearchProductDTO;
-import com.example.ecommerce.products.DTOs.UpdateProductDTO;
+import com.example.ecommerce.products.DTOs.request.CreateProductDTO;
+import com.example.ecommerce.products.DTOs.response.ProductDetailsDTO;
+import com.example.ecommerce.products.DTOs.response.ProductListDTO;
+import com.example.ecommerce.products.DTOs.response.SearchProductDTO;
+import com.example.ecommerce.products.DTOs.request.UpdateProductDTO;
 import com.example.ecommerce.products.mappers.ProductMappers;
 import com.example.ecommerce.products.model.Product;
 import com.example.ecommerce.products.repositories.ProductRepository;

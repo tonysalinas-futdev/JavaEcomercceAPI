@@ -4,10 +4,9 @@ import com.example.ecommerce.categories.categoryDTOs.CategoryDetailsDTO;
 import com.example.ecommerce.categories.categoryDTOs.CreateCategoryDTO;
 import com.example.ecommerce.categories.categoryDTOs.UpdateCategoryDTO;
 import com.example.ecommerce.categories.model.Category;
-import com.example.ecommerce.categories.repository.CategoryRepository;
 import com.example.ecommerce.categories.service.CategoryService;
 import com.example.ecommerce.config.containers.TestContainerConfig;
-import com.example.ecommerce.products.DTOs.CreateProductDTO;
+import com.example.ecommerce.products.DTOs.request.CreateProductDTO;
 import com.example.ecommerce.products.services.ProductService;
 import com.example.ecommerce.shared.exceptions.AlreadyExistsException;
 import com.example.ecommerce.shared.exceptions.InvalidRequestException;
@@ -17,6 +16,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.jdbc.Sql;
+
+import java.math.BigDecimal;
+
 
 @SpringBootTest
 @Import(TestContainerConfig.class)
@@ -90,7 +92,7 @@ public class TestCategoryService {
         CreateProductDTO.builder()
             .categoryId(pants.id())
             .name("Oversize pants")
-            .price(50.00)
+            .price(BigDecimal.valueOf(50.00))
             .stock(20)
             .build();
 

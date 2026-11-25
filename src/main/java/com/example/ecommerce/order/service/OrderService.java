@@ -10,6 +10,7 @@ import com.example.ecommerce.order.models.OrderDetails;
 import com.example.ecommerce.order.models.OrderStatus;
 import com.example.ecommerce.order.repositories.OrderRepository;
 import com.example.ecommerce.order.utils.OrderPaginationCriteria;
+import com.example.ecommerce.products.model.Product;
 import com.example.ecommerce.products.services.ProductService;
 import com.example.ecommerce.products.utils.ProductValidator;
 import com.example.ecommerce.shared.exceptions.NotFoundException;
@@ -18,6 +19,8 @@ import com.example.ecommerce.shared.utils.PaginationCriteria;
 import com.example.ecommerce.users.models.User;
 import com.example.ecommerce.users.services.UserQueryService;
 import jakarta.transaction.Transactional;
+
+import java.math.BigDecimal;
 import java.util.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -55,16 +58,16 @@ public class OrderService {
     User user = userQueryService.findByEmailOrThrow(userEmail);
     Cart cart = cartService.findByUserIdOrCreate(user.getId());
     Set<Map.Entry<Integer, Integer>> products = cart.getItems().entrySet();
-    Double totalAmount = 0.0;
+    BigDecimal totalAmount = BigDecimal.valueOf(0.0);
     List<OrderDetails> orderDetailsList = new ArrayList<>();
     Order order =
         Order.builder().user(user).status(OrderStatus.PENDING).requestId(requestId).build();
     for (Map.Entry<Integer, Integer> item : products) {
-      var product = productService.findByIdOrThrow(item.getKey().longValue());
-      totalAmount += product.getPrice();
+      Product product = productService.findByIdOrThrow(item.getKey().longValue());
+      totalAmount = totalAmount.add(product.getPrice());
       ProductValidator.validateAvailabilityAndStock(product, item.getValue());
       orderDetailsList.add(
-          OrderDetails.builder().product(product).quantity(item.getValue()).build());
+          OrderDetails.builder().product(product).quantity(item.getValue()).price(product.getPrice()).build());
     }
     order.setOrderDetails(orderDetailsList);
     order.setTotalAmount(totalAmount);

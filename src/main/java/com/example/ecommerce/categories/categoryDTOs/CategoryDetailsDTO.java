@@ -1,6 +1,6 @@
 package com.example.ecommerce.categories.categoryDTOs;
 
-import com.example.ecommerce.products.DTOs.ProductListDTO;
+import com.example.ecommerce.products.DTOs.response.ProductListDTO;
 import java.util.List;
 import lombok.Builder;
 

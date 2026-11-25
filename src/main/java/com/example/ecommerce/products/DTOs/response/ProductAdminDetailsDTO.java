@@ -1,6 +1,8 @@
-package com.example.ecommerce.products.DTOs;
+package com.example.ecommerce.products.DTOs.response;
 
 import com.example.ecommerce.categories.categoryDTOs.CategoryListDTO;
+
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public record ProductAdminDetailsDTO(
@@ -8,7 +10,7 @@ public record ProductAdminDetailsDTO(
     String name,
     String description,
     String pic,
-    Double price,
+    BigDecimal price,
     CategoryListDTO category,
     Boolean isAvailable,
     LocalDateTime createdAt,

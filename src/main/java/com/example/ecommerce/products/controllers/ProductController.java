@@ -1,15 +1,17 @@
 package com.example.ecommerce.products.controllers;
 
-import com.example.ecommerce.products.DTOs.CreateProductDTO;
-import com.example.ecommerce.products.DTOs.ProductDetailsDTO;
-import com.example.ecommerce.products.DTOs.ProductListDTO;
-import com.example.ecommerce.products.DTOs.SearchProductDTO;
-import com.example.ecommerce.products.DTOs.UpdateProductDTO;
+import com.example.ecommerce.products.DTOs.request.CreateProductDTO;
+import com.example.ecommerce.products.DTOs.response.ProductDetailsDTO;
+import com.example.ecommerce.products.DTOs.response.ProductListDTO;
+import com.example.ecommerce.products.DTOs.response.SearchProductDTO;
+import com.example.ecommerce.products.DTOs.request.UpdateProductDTO;
 import com.example.ecommerce.products.services.ProductService;
 import com.example.ecommerce.products.utils.ProductSortCriteria;
 import com.example.ecommerce.shared.utils.PaginationCriteria;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
+
+import java.math.BigDecimal;
 import java.net.URI;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -84,8 +86,8 @@ public class ProductController {
 
   @GetMapping("/search")
   public ResponseEntity<Page<ProductListDTO>> searchProducts(
-      @RequestParam(required = false) Double minPrice,
-      @RequestParam(required = false) Double maxPrice,
+      @RequestParam(required = false) BigDecimal minPrice,
+      @RequestParam(required = false) BigDecimal maxPrice,
       @RequestParam(required = false) Long categoryId,
       @RequestParam(required = false, defaultValue = "0") Integer page,
       @RequestParam(required = false) String name,

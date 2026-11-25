@@ -5,8 +5,8 @@ import static org.hamcrest.Matchers.equalTo;
 import com.example.ecommerce.auth.dtos.AuthResponseDTO;
 import com.example.ecommerce.config.containers.TestContainerConfig;
 import com.example.ecommerce.integrationTests.globalconftest.GlobalConftest;
-import com.example.ecommerce.products.DTOs.CreateProductDTO;
-import com.example.ecommerce.products.DTOs.UpdateProductDTO;
+import com.example.ecommerce.products.DTOs.request.CreateProductDTO;
+import com.example.ecommerce.products.DTOs.request.UpdateProductDTO;
 import com.example.ecommerce.products.services.ProductService;
 import io.restassured.RestAssured;
 import org.junit.jupiter.api.BeforeAll;
@@ -20,7 +20,8 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.context.jdbc.Sql.ExecutionPhase;
 
-@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
+import java.math.BigDecimal;
+
 @SpringBootTest(webEnvironment = WebEnvironment.DEFINED_PORT)
 @Import(TestContainerConfig.class)
 
@@ -54,7 +55,7 @@ public class TestProductControllers {
         .name("Zapatos")
         .description("Unos Zapatos")
         .stock(30)
-        .price(40.00)
+        .price(BigDecimal.valueOf(40.00))
         .categoryId(3L)
         .build();
   }
@@ -87,7 +88,7 @@ public class TestProductControllers {
             .name("")
             .description("Unos Zapatos")
             .stock(30)
-            .price(40.00)
+            .price(BigDecimal.valueOf(40.00))
             .categoryId(3L)
             .build();
 
@@ -113,7 +114,7 @@ public class TestProductControllers {
             .name("Tenis adidas")
             .description("Unos Zapatos")
             .stock(30)
-            .price(40.00)
+            .price(BigDecimal.valueOf(40.00))
             .categoryId(3L)
             .build();
     productService.createProduct(dto);
@@ -148,7 +149,7 @@ public class TestProductControllers {
 
   @Test
   public void shouldReturn200WhenUpdatingProductWithIdEqual2() {
-    UpdateProductDTO dto = UpdateProductDTO.builder().name("Laptop Toshiba").price(399.99).build();
+    UpdateProductDTO dto = UpdateProductDTO.builder().name("Laptop Toshiba").price(BigDecimal.valueOf(399.99)).build();
 
     RestAssured.given()
         .contentType("application/json")
@@ -172,7 +173,7 @@ public class TestProductControllers {
         UpdateProductDTO.builder()
             .name("Auriculares Sony WH-1000XM5")
             .description("Unos auriculares")
-            .price(40.0)
+            .price(BigDecimal.valueOf(40.0))
             .build();
 
     RestAssured.given()

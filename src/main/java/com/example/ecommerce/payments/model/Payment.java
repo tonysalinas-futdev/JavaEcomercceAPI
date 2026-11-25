@@ -15,6 +15,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "Payments")
@@ -33,7 +35,7 @@ public class Payment {
   @Column(name = "user_id")
   private Long userId;
 
-  private Double amount;
+  private BigDecimal amount;
 
   private String currency;
 

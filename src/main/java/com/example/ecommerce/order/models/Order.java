@@ -14,6 +14,8 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -56,7 +58,7 @@ public class Order {
   private User user;
 
   @Column(name = "total_amount")
-  private Double totalAmount;
+  private BigDecimal totalAmount;
 
   @ToString.Exclude
   @OneToMany(
