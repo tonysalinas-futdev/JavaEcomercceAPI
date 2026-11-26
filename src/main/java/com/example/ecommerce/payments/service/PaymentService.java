@@ -65,7 +65,7 @@ public class PaymentService {
     }
     PaymentStatus status = IdentifyPaymentEvent.getEventAndReturnStatus(event.getType());
     Payment payment = setStatus(paymentIntentId, status);
-    if (status.equals(PaymentStatus.PAID)) {
+    if (status.equals(PaymentStatus.COMPLETED)) {
       publisher.publishEvent(
           new PaymentCompletedEvent(payment.getId(), payment.getOrderId(), payment.getUserId()));
     }

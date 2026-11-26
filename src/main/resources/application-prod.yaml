@@ -45,6 +45,7 @@ spring:
     locations: classpath:db/migration
     baseline-on-migrate: true
 
+
 server:
   port: ${APPLICATION_PORT:8080}
 
@@ -75,3 +76,9 @@ management:
 
 logging:
   config: classpath:log4j2-prod.yaml
+
+email:
+  provider:
+    api-key: ${EMAIL_PROVIDER_API_KEY}
+    web-hook-secret: ${EMAIL_PROVIDER_WEBHOOK_SECRET}
+    from: ${EMAIL}

@@ -3,11 +3,13 @@ package com.example.ecommerce.integrationTests.events;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.example.ecommerce.cart.services.CartService;
 import com.example.ecommerce.config.containers.TestContainerConfig;
 import com.example.ecommerce.integrationTests.globalconftest.GlobalConftest;
+import com.example.ecommerce.messages.interface_.MessageSender;
 import com.example.ecommerce.order.dtos.order.OrderAllDetailsDTO;
 import com.example.ecommerce.order.models.Order;
 import com.example.ecommerce.order.models.OrderStatus;
@@ -18,7 +20,10 @@ import com.example.ecommerce.payments.paymentintentwrapper.PaymentIntentWraper;
 import com.example.ecommerce.payments.service.PaymentService;
 import com.example.ecommerce.payments.status.PaymentStatus;
 import com.example.ecommerce.products.model.Product;
+import com.example.ecommerce.users.dtos.CreateUserDTO;
+import com.example.ecommerce.users.enums.RoleEnum;
 import com.example.ecommerce.users.models.User;
+import com.example.ecommerce.users.services.AdminService;
 import com.stripe.exception.StripeException;
 import com.stripe.model.Event;
 import com.stripe.model.PaymentIntent;
@@ -44,14 +49,25 @@ import org.springframework.test.context.jdbc.Sql.ExecutionPhase;
     scripts = {"/clean.sql", "/data.sql"},
     executionPhase = ExecutionPhase.BEFORE_TEST_CLASS)
 public class TestPaymentCompletedEvent {
+    @MockitoBean
+    private MessageSender sender;
   @Autowired private OrderService orderService;
   @Autowired private PaymentService paymentService;
   @Autowired private GlobalConftest conftest;
   @Autowired private CartService cartService;
   @MockitoBean private PaymentIntentWraper wraper;
+  @Autowired private AdminService adminService;
 
   public CreatePaymentDto createOrderAndReturnCreatePaymentDto() {
-    User user = conftest.createUser();
+      CreateUserDTO userDTO = CreateUserDTO.builder()
+              .email("kroosismo0202@gmail.com")
+              .name("User")
+              .password("Abcd1234#")
+              .role(RoleEnum.USER)
+
+              .build();
+
+    User user = adminService.createUserByAdmin(userDTO);
     cartService.addItem(user.getId(), 16, 2);
     cartService.addItem(user.getId(), 17, 4);
     cartService.addItem(user.getId(), 19, 5);
@@ -99,10 +115,11 @@ public class TestPaymentCompletedEvent {
     Product productWithId19AndInitialStock18 =
         products.stream().filter(pro -> pro.getId().equals(19L)).findFirst().get();
 
-    assertTrue(payment.getStatus().equals(PaymentStatus.PAID));
+    assertTrue(payment.getStatus().equals(PaymentStatus.COMPLETED));
     assertTrue(order.getStatus().equals(OrderStatus.PAID));
     assertThat(productWithId16AndInitialStock18.getStock()).isEqualTo(16); // Expected 16
     assertThat(productWithId17AndInitialStock40.getStock()).isEqualTo(36); // Expected 36
     assertThat(productWithId19AndInitialStock18.getStock()).isEqualTo(13); // Expected 13
+      verify(sender).sendOrderCompletedMessage(any());
   }
 }

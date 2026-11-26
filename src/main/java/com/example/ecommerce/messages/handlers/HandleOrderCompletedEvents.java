@@ -1,19 +1,17 @@
-package com.example.ecommerce.messages.listeners;
+package com.example.ecommerce.messages.handlers;
 
-import com.example.ecommerce.messages.services.EmailSender;
+import com.example.ecommerce.messages.interface_.MessageSender;
 import com.example.ecommerce.messages.structure.EmailMessageData;
 import com.example.ecommerce.order.events.OrderCompletedEvent;
 import com.example.ecommerce.users.models.User;
-import lombok.AllArgsConstructor;
-import org.springframework.beans.factory.annotation.Qualifier;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
 @Component
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class HandleOrderCompletedEvents {
-  @Qualifier("emailSender")
-  private final EmailSender sender;
+  private final MessageSender<EmailMessageData> sender;
 
   @EventListener
   public void sendEmailToUser(OrderCompletedEvent event) {
@@ -27,6 +25,6 @@ public class HandleOrderCompletedEvents {
             .text(text)
             .build();
 
-    sender.sendMessage(data);
+    sender.sendOrderCompletedMessage(data);
   }
 }
