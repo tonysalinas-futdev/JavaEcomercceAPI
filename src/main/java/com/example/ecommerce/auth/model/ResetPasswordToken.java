@@ -13,7 +13,7 @@ import java.util.UUID;
 @Data
 @Entity()
 @Builder
-@Table(name = "Reset_password_token")
+@Table(name = "reset_password_token")
 @NoArgsConstructor
 @AllArgsConstructor
 public class ResetPasswordToken {

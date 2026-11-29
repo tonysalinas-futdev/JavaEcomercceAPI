@@ -1,3 +1,15 @@
+
+CREATE TABLE IF NOT EXISTS reset_password_token
+(
+    id          UUID,
+    user_id      BIGINT                            NOT NULL,
+    value        TEXT,
+    expires_at  TIMESTAMP WITHOUT TIME ZONE,
+    consumed_at TIMESTAMP WITHOUT TIME ZONE,
+    invalid     BOOLEAN
+);
+
+
 CREATE TABLE IF NOT EXISTS categories
 (
     id          SERIAL PRIMARY KEY,

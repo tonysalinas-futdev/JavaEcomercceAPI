@@ -15,17 +15,7 @@ spring:
   jpa:
     show-sql: false
 
-  mail:
-    host: smtp.gmail.com
-    port: ${MAIL_PORT}
-    username: ${EMAIL_USERNAME}
-    password: ${EMAIL_PASSWORD}
-    properties:
-      mail:
-        smtp:
-          auth: true
-          starttls:
-            enable: true
+
 
   redis:
     host: ${REDIS_HOST}

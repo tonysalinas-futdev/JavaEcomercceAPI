@@ -5,11 +5,14 @@ import com.example.ecommerce.auth.dtos.request.LoginDTO;
 import com.example.ecommerce.auth.dtos.request.ResetPasswordDTO;
 import com.example.ecommerce.auth.dtos.request.SignUpDTO;
 import com.example.ecommerce.auth.events.ResetPasswordProcessRequestedEvent;
+import com.example.ecommerce.auth.exceptions.UserNotFoundForAuthenticationException;
+import com.example.ecommerce.auth.exceptions.UserNotFoundForPasswordRecoveryException;
 import com.example.ecommerce.auth.model.ResetPasswordToken;
 import com.example.ecommerce.auth.model.Token;
 import com.example.ecommerce.auth.utils.JwtTokenParser;
 import com.example.ecommerce.auth.utils.JwtTokenProvider;
 import com.example.ecommerce.auth.utils.ResetTokenGenerator;
+import com.example.ecommerce.shared.exceptions.NotFoundException;
 import com.example.ecommerce.users.models.User;
 import com.example.ecommerce.users.services.UserQueryService;
 import com.example.ecommerce.users.services.UserService;
@@ -50,7 +53,14 @@ public class AuthService {
   public AuthResponseDTO login(@Valid LoginDTO dto) {
     authenticationManager.authenticate(
         new UsernamePasswordAuthenticationToken(dto.email(), dto.password()));
-    User user = userQueryService.findByEmailOrThrow(dto.email());
+    User user = new User();
+    try {
+        user = userQueryService.findByEmailOrThrow(dto.email());
+
+    }catch (NotFoundException ex){
+        log.info("User with email={} not found", dto.email());
+        throw new UserNotFoundForAuthenticationException();
+    }
     String accessToken = jwtTokenProvider.createAccessToken(user);
     String refreshToken = jwtTokenProvider.createRefreshToken(user);
     tokenService.saveUserTokenAndDeletePrevious(user, refreshToken);
@@ -101,7 +111,10 @@ public class AuthService {
 
 
   public void logout(Authentication authentication){
-      User user = userQueryService.findByEmailOrThrow(authentication.getName());
+
+        User  user = userQueryService.findByEmailOrThrow(authentication.getName());
+
+
       Optional<Token> validToken = user.getTokens().stream().filter(token->!token.isRevoked()).findFirst();
       if (validToken.isPresent()){
           tokenService.revokeToken(validToken.get());
@@ -115,7 +128,15 @@ public class AuthService {
   }
 
   public ResetPasswordToken claimPasswordResetToken(String email){
-      User user = userQueryService.findByEmailOrThrow(email);
+      User user = new User();
+      try{
+          user = userQueryService.findByEmailOrThrow(email);
+
+      } catch (NotFoundException e) {
+          log.info("User with email={} not found", email);
+          throw new UserNotFoundForPasswordRecoveryException();
+      }
+
       String resetTokenValue = ResetTokenGenerator.generate();
       otpService.markAllUserTokensAsUsed(user.getId());
       ResetPasswordToken token =otpService.create(user.getId());

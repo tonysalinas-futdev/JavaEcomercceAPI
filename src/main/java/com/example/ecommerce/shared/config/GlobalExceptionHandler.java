@@ -2,6 +2,12 @@ package com.example.ecommerce.shared.config;
 
 import com.example.ecommerce.auth.exceptions.CredentialsException;
 import com.example.ecommerce.auth.exceptions.InvalidTokenException;
+import com.example.ecommerce.auth.exceptions.UserNotFoundForAuthenticationException;
+import com.example.ecommerce.auth.exceptions.UserNotFoundForPasswordRecoveryException;
+import com.example.ecommerce.auth.exceptions.otp.InvalidResetPasswordTokenException;
+import com.example.ecommerce.auth.exceptions.otp.ResetPasswordTokenAlreadyConsumedException;
+import com.example.ecommerce.auth.exceptions.otp.ResetPasswordTokenExpiredException;
+import com.example.ecommerce.auth.exceptions.otp.ResetPasswordTokenNotFoundException;
 import com.example.ecommerce.shared.dtos.error.ErrorResponseDTO;
 import com.example.ecommerce.shared.exceptions.AlreadyExistsException;
 import com.example.ecommerce.shared.exceptions.InvalidRequestException;
@@ -85,7 +91,7 @@ public class GlobalExceptionHandler {
     return new ResponseEntity<ErrorResponseDTO>(error, HttpStatus.UNAUTHORIZED);
   }
 
-  @ExceptionHandler(CredentialsException.class)
+  @ExceptionHandler({CredentialsException.class, UserNotFoundForAuthenticationException.class})
   public ResponseEntity<ErrorResponseDTO> handleCredentialsException(
       HttpServletRequest request, Exception ex) {
     ErrorResponseDTO error =
@@ -127,6 +133,21 @@ public class GlobalExceptionHandler {
         new ErrorResponseDTO("Internal server error", request.getRequestURL().toString());
     return new ResponseEntity<ErrorResponseDTO>(error, HttpStatus.INTERNAL_SERVER_ERROR);
   }
+
+    @ExceptionHandler({
+            InvalidResetPasswordTokenException.class,
+            ResetPasswordTokenNotFoundException.class,
+            ResetPasswordTokenExpiredException.class,
+            ResetPasswordTokenAlreadyConsumedException.class,
+            UserNotFoundForPasswordRecoveryException.class
+    }
+    )
+    public ResponseEntity<ErrorResponseDTO> handleResetPasswordExceptions(
+            HttpServletRequest request, RuntimeException ex) {
+        ErrorResponseDTO error =
+                new ErrorResponseDTO("Password recovery failed", request.getRequestURL().toString());
+        return ResponseEntity.badRequest().body(error);
+    }
 
   @ExceptionHandler(AdminOperationException.class)
   public ResponseEntity<ErrorResponseDTO> handleAdminOperationException(

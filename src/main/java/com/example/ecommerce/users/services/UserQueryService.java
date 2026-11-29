@@ -1,5 +1,6 @@
 package com.example.ecommerce.users.services;
 
+import com.example.ecommerce.auth.exceptions.UserNotFoundForAuthenticationException;
 import com.example.ecommerce.shared.exceptions.AlreadyExistsException;
 import com.example.ecommerce.shared.exceptions.NotFoundException;
 import com.example.ecommerce.shared.utils.BuildPageableUtil;
@@ -21,6 +22,7 @@ import org.springframework.stereotype.Service;
 public class UserQueryService {
   private final UserRepository repo;
   private final UserMappers mapper;
+
 
   public User findEntityByIdOrThrow(Long userId) {
     return repo.findById(userId).orElseThrow(() -> new NotFoundException("User not found"));

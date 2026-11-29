@@ -9,6 +9,7 @@ import com.example.ecommerce.users.models.User;
 import com.example.ecommerce.users.repository.UserRepository;
 import com.example.ecommerce.users.services.AdminService;
 import lombok.AllArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Service
