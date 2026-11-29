@@ -1,5 +1,6 @@
 package com.example.ecommerce.config.containers;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
@@ -8,6 +9,12 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 
 public abstract class DockerContainersBase {
     static final PostgreSQLContainer postgres= new PostgreSQLContainer("postgres:17");
+
+    @Value("${testcontainers.postgres-image}")
+    private  String postgresImage;
+
+    @Value("${testcontainers.redis-image}")
+    private String redisImage;
 
     static {
         postgres.start();

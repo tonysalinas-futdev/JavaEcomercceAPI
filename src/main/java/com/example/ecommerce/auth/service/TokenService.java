@@ -21,8 +21,7 @@ public class TokenService {
     repo.saveAndFlush(token);
   }
 
-  public void revokeUserToken(User user) {
-    Token token = user.getTokens().getFirst();
+  public void revokeToken(Token token) {
     token.setRevoked(true);
     repo.saveAndFlush(token);
   }

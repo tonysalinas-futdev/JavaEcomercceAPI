@@ -1,11 +1,15 @@
 package com.example.ecommerce.auth.service;
 
-import com.example.ecommerce.auth.dtos.AuthResponseDTO;
-import com.example.ecommerce.auth.dtos.LoginDTO;
-import com.example.ecommerce.auth.dtos.SignUpDTO;
+import com.example.ecommerce.auth.dtos.response.AuthResponseDTO;
+import com.example.ecommerce.auth.dtos.request.LoginDTO;
+import com.example.ecommerce.auth.dtos.request.ResetPasswordDTO;
+import com.example.ecommerce.auth.dtos.request.SignUpDTO;
+import com.example.ecommerce.auth.events.ResetPasswordProcessRequestedEvent;
+import com.example.ecommerce.auth.model.ResetPasswordToken;
 import com.example.ecommerce.auth.model.Token;
 import com.example.ecommerce.auth.utils.JwtTokenParser;
 import com.example.ecommerce.auth.utils.JwtTokenProvider;
+import com.example.ecommerce.auth.utils.ResetTokenGenerator;
 import com.example.ecommerce.users.models.User;
 import com.example.ecommerce.users.services.UserQueryService;
 import com.example.ecommerce.users.services.UserService;
@@ -14,10 +18,14 @@ import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
+
+import java.util.Optional;
 
 @Transactional
 @Service
@@ -31,7 +39,12 @@ public class AuthService {
   private final TokenService tokenService;
   private final JwtTokenProvider jwtTokenProvider;
   private final JwtTokenParser parser;
-  public final TokenValidationService validationService;
+  private final TokenValidationService validationService;
+  private final ResetPasswordTokenService otpService;
+    private final ApplicationEventPublisher publisher;
+
+
+
 
   @Transactional
   public AuthResponseDTO login(@Valid LoginDTO dto) {
@@ -84,5 +97,37 @@ public class AuthService {
         .log("Authentication tokens refreshed successfully");
 
     return new AuthResponseDTO(accessToken, refreshToken);
+  }
+
+
+  public void logout(Authentication authentication){
+      User user = userQueryService.findByEmailOrThrow(authentication.getName());
+      Optional<Token> validToken = user.getTokens().stream().filter(token->!token.isRevoked()).findFirst();
+      if (validToken.isPresent()){
+          tokenService.revokeToken(validToken.get());
+
+          log.atInfo()
+                  .addKeyValue("event_type", "logout")
+                  .addKeyValue("user_id", user.getId())
+                  .addKeyValue("user_email", user.getEmail())
+                  .log("Token revoke successfully");
+      }
+  }
+
+  public ResetPasswordToken claimPasswordResetToken(String email){
+      User user = userQueryService.findByEmailOrThrow(email);
+      String resetTokenValue = ResetTokenGenerator.generate();
+      otpService.markAllUserTokensAsUsed(user.getId());
+      ResetPasswordToken token =otpService.create(user.getId());
+      log.info("The userId={} has claim a OTP", user.getId());
+      publisher.publishEvent(new ResetPasswordProcessRequestedEvent(email, resetTokenValue));
+        return token;
+  }
+
+  public void verifyResetPasswordTokenAndChangePassword(ResetPasswordDTO dto, String token){
+      ResetPasswordToken verifiedToken = otpService.verifyAndReturn(token);
+      userService.resetPassword(dto.password(),verifiedToken.getUserId());
+      otpService.markAsConsumed(verifiedToken);
+      log.info("Successfully verified reset password token and change password for userId={}", verifiedToken.getUserId());
   }
 }

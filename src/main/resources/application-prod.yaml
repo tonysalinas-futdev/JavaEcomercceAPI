@@ -82,3 +82,6 @@ email:
     api-key: ${EMAIL_PROVIDER_API_KEY}
     web-hook-secret: ${EMAIL_PROVIDER_WEBHOOK_SECRET}
     from: ${EMAIL}
+
+app:
+  reset-password-url: https://${APPLICATION_HOST}:${APPLICATION_PORT}/api/v1/auth/reset-password

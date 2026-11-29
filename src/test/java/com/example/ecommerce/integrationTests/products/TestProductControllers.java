@@ -2,7 +2,7 @@ package com.example.ecommerce.integrationTests.products;
 
 import static org.hamcrest.Matchers.equalTo;
 
-import com.example.ecommerce.auth.dtos.AuthResponseDTO;
+import com.example.ecommerce.auth.dtos.response.AuthResponseDTO;
 import com.example.ecommerce.config.containers.TestContainerConfig;
 import com.example.ecommerce.integrationTests.globalconftest.GlobalConftest;
 import com.example.ecommerce.products.DTOs.request.CreateProductDTO;
@@ -16,7 +16,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.context.annotation.Import;
-import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.context.jdbc.Sql.ExecutionPhase;
 

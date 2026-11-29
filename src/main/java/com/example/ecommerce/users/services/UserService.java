@@ -1,6 +1,7 @@
 package com.example.ecommerce.users.services;
 
-import com.example.ecommerce.auth.dtos.SignUpDTO;
+import com.example.ecommerce.auth.dtos.request.SignUpDTO;
+import com.example.ecommerce.auth.exceptions.otp.PasswordReuseException;
 import com.example.ecommerce.shared.exceptions.InvalidRequestException;
 import com.example.ecommerce.shared.exceptions.NotFoundException;
 import com.example.ecommerce.users.dtos.UpdatePasswordDTO;
@@ -71,5 +72,16 @@ public class UserService {
     repo.saveAndFlush(user);
     log.info("Register user:{}", user);
     return user;
+  }
+
+  public void resetPassword(String newPassword, Long userId){
+      User user = queryService.findEntityByIdOrThrow(userId);
+      String newEncodedPassword = encoder.encode(newPassword);
+      if (encoder.matches(newPassword,user.getPassword())){
+          throw new PasswordReuseException();
+      }
+      user.setPassword(newEncodedPassword);
+      repo.save(user);
+      log.info("Password reset successfully for the userId={}", userId);
   }
 }

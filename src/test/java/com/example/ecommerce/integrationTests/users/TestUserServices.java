@@ -2,7 +2,7 @@ package com.example.ecommerce.integrationTests.users;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import com.example.ecommerce.auth.dtos.SignUpDTO;
+import com.example.ecommerce.auth.dtos.request.SignUpDTO;
 import com.example.ecommerce.config.containers.TestContainerConfig;
 import com.example.ecommerce.users.dtos.UpdateUserDTO;
 import com.example.ecommerce.users.dtos.UserDetailsDTO;
@@ -10,7 +10,6 @@ import com.example.ecommerce.users.enums.RoleEnum;
 import com.example.ecommerce.users.models.User;
 import com.example.ecommerce.users.services.AdminService;
 import com.example.ecommerce.users.services.UserService;
-import jakarta.transaction.Transactional;
 import jakarta.validation.ConstraintViolationException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -19,8 +18,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.context.annotation.Import;
-import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.context.jdbc.Sql.ExecutionPhase;
 

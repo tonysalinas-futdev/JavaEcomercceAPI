@@ -1,6 +1,6 @@
 package com.example.ecommerce.integrationTests.users;
 
-import com.example.ecommerce.auth.dtos.SignUpDTO;
+import com.example.ecommerce.auth.dtos.request.SignUpDTO;
 import com.example.ecommerce.users.dtos.CreateUserDTO;
 import com.example.ecommerce.users.enums.RoleEnum;
 import lombok.AllArgsConstructor;

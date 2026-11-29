@@ -1,10 +1,9 @@
 package com.example.ecommerce.integrationTests.auth;
 
 import static org.hamcrest.Matchers.*;
-import static org.junit.jupiter.api.Assertions.*;
 
-import com.example.ecommerce.auth.dtos.LoginDTO;
-import com.example.ecommerce.auth.dtos.SignUpDTO;
+import com.example.ecommerce.auth.dtos.request.LoginDTO;
+import com.example.ecommerce.auth.dtos.request.SignUpDTO;
 import com.example.ecommerce.auth.service.TokenService;
 import com.example.ecommerce.auth.utils.JwtTokenProvider;
 import com.example.ecommerce.config.containers.TestContainerConfig;

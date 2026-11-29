@@ -1,4 +1,4 @@
-package com.example.ecommerce.auth.dtos;
+package com.example.ecommerce.auth.dtos.response;
 
 import lombok.Builder;
 

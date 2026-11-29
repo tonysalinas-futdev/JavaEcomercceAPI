@@ -1,14 +1,14 @@
 package com.example.ecommerce.auth.utils;
 
 import com.example.ecommerce.auth.config.JwtProperties;
-import com.example.ecommerce.auth.dtos.AuthResponseDTO;
+import com.example.ecommerce.auth.dtos.response.AuthResponseDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseCookie;
 import org.springframework.stereotype.Component;
 
 @RequiredArgsConstructor
 @Component
-public class CookieBuilder {
+public class CookieManager {
   private final JwtProperties properties;
 
   public ResponseCookie buildAccessTokenCookie(AuthResponseDTO authResponse) {
@@ -20,6 +20,15 @@ public class CookieBuilder {
         .maxAge(properties.getExpiration())
         .build();
   }
+    public ResponseCookie deleteAccessTokenCookie() {
+        return ResponseCookie.from("access_token", "")
+                .httpOnly(true)
+                .secure(true)
+                .path("/")
+                .sameSite("Strict")
+                .maxAge(0)
+                .build();
+    }
 
   public ResponseCookie buildRefreshTokenCookie(AuthResponseDTO authResponse) {
     return ResponseCookie.from("refresh_token", authResponse.refreshToken())
@@ -30,4 +39,14 @@ public class CookieBuilder {
         .maxAge(properties.getRefreshTokenExpiration())
         .build();
   }
+
+    public ResponseCookie deleteRefreshTokenCookie() {
+        return ResponseCookie.from("refresh_token", "")
+                .httpOnly(true)
+                .secure(true)
+                .path("/")
+                .sameSite("Strict")
+                .maxAge(0)
+                .build();
+    }
 }

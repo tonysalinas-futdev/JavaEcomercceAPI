@@ -61,6 +61,31 @@ public class ResendMessageSenderImpl implements MessageSender<EmailMessageData> 
 
     @Override
     public void sendResetPasswordMessage(EmailMessageData messageData) {
+        Resend resend = new Resend(properties.getApiKey());
+
+        CreateEmailOptions options = getEmailOptions(messageData.getTo(), messageData.getText(), messageData.getSubject());
+
+        try {
+            log.info("Sending reset password  email. To={}, Subject={}",
+                    messageData.getTo(),
+                    messageData.getSubject());
+
+            CreateEmailResponse response = resend.emails().send(options);
+
+            log.info("Reset password email sent successfully. To={}, EmailId={}",
+                    messageData.getTo(),
+                    response.getId());
+
+        } catch (ResendException e) {
+            log.error("Failed to send reset password email. To={}, Subject={}, Error={}",
+                    messageData.getTo(),
+                    messageData.getSubject(),
+                    e.getMessage(),
+                    e);
+
+            throw new EmailSenderException("Failed to send reset password email", e);
+        }
+
 
     }
 }

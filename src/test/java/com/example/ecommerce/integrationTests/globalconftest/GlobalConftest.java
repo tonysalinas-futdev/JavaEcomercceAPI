@@ -1,7 +1,7 @@
 package com.example.ecommerce.integrationTests.globalconftest;
 
-import com.example.ecommerce.auth.dtos.AuthResponseDTO;
-import com.example.ecommerce.auth.dtos.LoginDTO;
+import com.example.ecommerce.auth.dtos.response.AuthResponseDTO;
+import com.example.ecommerce.auth.dtos.request.LoginDTO;
 import com.example.ecommerce.auth.service.AuthService;
 import com.example.ecommerce.users.dtos.CreateUserDTO;
 import com.example.ecommerce.users.enums.RoleEnum;
